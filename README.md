@@ -2,7 +2,7 @@
 
 **Fatemeh Chitsaz, Saman Heratizadeh** · School of Intelligent Systems, University of Tehran
 
-📄 Paper: PAPER_URL · 🖼️ [Poster](results/poster.pdf) · 🤗 Weights: [HF_REPO_URL](HF_REPO_URL)
+📄 Paper: [OpenReview](https://openreview.net/pdf?id=SSdBpVNYxd) · 🖼️ [Poster](results/poster.pdf) · 🤗 Weights: [fatemeh-chitsaz/dual-adaptation-tsfm](https://huggingface.co/fatemeh-chitsaz/dual-adaptation-tsfm)
 
 Stock prices are noisy and have little of the seasonal structure that time-series foundation models
 like **TimesFM** saw in pre-training. Full fine-tuning is expensive and overfits; light methods such as
@@ -51,7 +51,7 @@ learned weights 0.91 → 0.97) and **more transferable** across stock sets (0.88
 The checkpoints are PAX (`paxml`) train states of the full model, saved by `finfm.training.fit`.
 
 ```bash
-huggingface-cli download HF_REPO_ID --local-dir weights
+huggingface-cli download fatemeh-chitsaz/dual-adaptation-tsfm --local-dir weights
 python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation/run4 --universe ood
 ```
 
