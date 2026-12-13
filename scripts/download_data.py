@@ -13,7 +13,7 @@ import os
 
 import yfinance as yf
 
-from finfm import config
+from dual_adaptation import config
 
 
 def main():

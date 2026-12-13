@@ -10,7 +10,7 @@ Example:
 
 import argparse
 
-from finfm import config, data, pipeline, training, weight_analysis
+from dual_adaptation import config, data, pipeline, training, weight_analysis
 
 
 def main():

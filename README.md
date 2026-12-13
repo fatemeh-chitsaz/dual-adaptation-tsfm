@@ -49,7 +49,7 @@ learned weights 0.91 → 0.97) and **more transferable** across stock sets (0.88
 | `dual_adaptation/` | Dual Adaptation (Generalizer Adapter + Identity Signature), checkpoint with the lowest validation MSE | 56.20 | 32.16 | 20.59 |
 | `lora/` | LoRA (rank 8) baseline, checkpoint with the lowest validation MSE | 56.09 | 31.67 | 20.88 |
 
-The checkpoints are PAX (`paxml`) train states of the full model, saved by `finfm.training.fit`.
+The checkpoints are PAX (`paxml`) train states of the full model, saved by `dual_adaptation.training.fit`.
 
 ```bash
 huggingface-cli download fatemeh-chitsaz/dual-adaptation-tsfm --local-dir weights
@@ -59,7 +59,7 @@ python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation --
 ## Code
 
 ```
-src/finfm/
+src/dual_adaptation/
   config.py          # TimesFM settings, date splits, S&P 100 and OOD stock lists
   data.py            # load prices, split by date, per-stock scaling, TimesFM data loader
   dual_adapter.py    # ★ Generalizer Adapter + Identity Signature (the method)

@@ -6,7 +6,7 @@ Example:
 
 import argparse
 
-from finfm import config, data, pipeline, training
+from dual_adaptation import config, data, pipeline, training
 
 
 def main():
