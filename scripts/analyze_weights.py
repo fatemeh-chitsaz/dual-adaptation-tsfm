@@ -1,6 +1,6 @@
 """Stability / transferability of the learned adapter weights.
 
-* stability      -- similarity of the adapter updates across seeds (run0..run4)
+* stability      -- similarity of the adapter updates across the 5 training runs
 * transferability -- similarity between adapters trained on different stocks
 
 Example:

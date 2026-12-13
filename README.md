@@ -34,8 +34,9 @@ One-step-ahead forecast of the daily close price; MSE in price space averaged ov
 | BitFit (bias tuning) | 187K | 32.67 | 21.04 |
 | Full fine-tuning | 203M | 32.83 | 20.79 |
 | Residual-only | 6.73M | 33.03 | 21.02 |
-| Only Generalizer | 165K | 33.16 | 20.88 |
-| Only Signature | 128K | 38.64 | 23.77 |
+| Only Generalizer (no Identity Signature) | 165K | 33.16 | 20.88 |
+| Only Identity Signature (no Generalizer) | 128K | 38.64 | 23.77 |
+| PFNet | 203M | 38.80 | 24.35 |
 | Zero-shot TimesFM | 0 | 39.76 | 24.12 |
 
 The Identity Signature also makes the Generalizer **more stable** across seeds (cosine similarity of the
@@ -45,14 +46,14 @@ learned weights 0.91 → 0.97) and **more transferable** across stock sets (0.88
 
 | Folder | Content | Val MSE | ID MSE | OOD MSE |
 |---|---|---:|---:|---:|
-| `dual_adaptation/run4` | Dual Adaptation, best of 5 runs (chosen by validation MSE) | 56.20 | 32.16 | 20.59 |
-| `lora/run4` | LoRA rank 8 baseline (lowest validation MSE among the logged runs) | 56.09 | 31.67 | 20.88 |
+| `dual_adaptation/` | Dual Adaptation (Generalizer Adapter + Identity Signature), checkpoint with the lowest validation MSE | 56.20 | 32.16 | 20.59 |
+| `lora/` | LoRA (rank 8) baseline, checkpoint with the lowest validation MSE | 56.09 | 31.67 | 20.88 |
 
 The checkpoints are PAX (`paxml`) train states of the full model, saved by `finfm.training.fit`.
 
 ```bash
 huggingface-cli download fatemeh-chitsaz/dual-adaptation-tsfm --local-dir weights
-python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation/run4 --universe ood
+python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation --universe ood
 ```
 
 ## Code
@@ -73,7 +74,6 @@ scripts/
   train.py           # train + evaluate any method (5 runs)
   evaluate.py        # evaluate a saved checkpoint
   analyze_weights.py # stability / transferability of the adapter
-original_notebooks/  # the exact notebooks that produced the paper numbers (with outputs)
 ```
 
 ### Quick start
@@ -95,13 +95,13 @@ python scripts/train.py --method lora                                  # baselin
 * Training: Adam, cosine LR 1e-3 → 1e-4, batch 16 windows × 100 stocks, early stopping on validation loss (patience 5).
   The loss is the MSE of TimesFM's median head; 5 runs from the same initial state.
 
-## Other experiments (in `original_notebooks/` and the thesis repo)
+## Other experiments
 
 Ideas we tried while developing the method; they did not beat Dual Adaptation:
 
 * **Adapter + LoRA**, **mixture-of-experts adapters** (with and without auxiliary loss), **adapter on the input** (`adapter+in`).
 * **Signature size**: 25, 50 and 200 stocks sharing the embedding table.
-* **Training the adapter on other stocks** and comparing the learned signatures (`dual_adaptation_other_stocks.ipynb`).
+* **Training the adapter on other stocks** and comparing the learned signatures.
 * **LoRA variants**: attention only, MLP only, input components, mixed ranks.
 * **Other markets**: Chinese (CSI A500) and London (FTSE 100) stocks, and the same idea on **Moirai**.
 * Partial tuning: only the input block, only the output block, only the transformer stack.

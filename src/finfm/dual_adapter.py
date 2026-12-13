@@ -110,7 +110,7 @@ class PatchedDecoderWithDualAdapter(patched_decoder.PatchedTimeSeriesDecoder):
         )
 
     def _stock_ids(self, batch_size: int) -> JTensor:
-        # Stock ids exactly as in the paper's notebooks: [0..S-1] each repeated
+        # Stock ids exactly as in the paper experiments: [0..S-1] each repeated
         # batch_size // S times, i.e. ids follow ``jnp.repeat`` order.
         per_stock = batch_size // self.num_stocks
         return jnp.repeat(jnp.arange(self.num_stocks), per_stock)[:, None]

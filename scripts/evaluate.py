@@ -1,7 +1,7 @@
 """Evaluate a saved checkpoint (e.g. the released weights from Hugging Face).
 
 Example:
-    python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation/run4 --universe ood
+    python scripts/evaluate.py --method dual --checkpoint weights/dual_adaptation --universe ood
 """
 
 import argparse
