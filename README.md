@@ -1,8 +1,9 @@
 # Dual Adaptation of Time-Series Foundation Models for Financial Forecasting
 
 **Fatemeh Chitsaz, Saman Heratizadeh** · School of Intelligent Systems, University of Tehran
+*1st ICML Workshop on Foundation Models for Structured Data, Vancouver, 2025*
 
-📄 Paper: [OpenReview](https://openreview.net/pdf?id=SSdBpVNYxd) · 🖼️ [Poster](results/poster.pdf) · 🤗 Weights: [fatemeh-chitsaz/dual-adaptation-tsfm](https://huggingface.co/fatemeh-chitsaz/dual-adaptation-tsfm)
+📄 Paper: [OpenReview](https://openreview.net/pdf?id=SSdBpVNYxd) · 🏛️ [ICML 2025 poster page](https://icml.cc/virtual/2025/47503) · 🖼️ [Poster (PDF)](results/poster.pdf) · 🤗 Weights: [fatemeh-chitsaz/dual-adaptation-tsfm](https://huggingface.co/fatemeh-chitsaz/dual-adaptation-tsfm)
 
 Stock prices are noisy and have little of the seasonal structure that time-series foundation models
 like **TimesFM** saw in pre-training. Full fine-tuning is expensive and overfits; light methods such as
@@ -16,10 +17,9 @@ LoRA or BitFit do well on the training stocks but fall behind on **unseen stocks
 | **Generalizer Adapter** | Bottleneck MLP (1280 → 64 → 1280, Swish, residual) after TimesFM's input block. Learns temporal patterns **shared by all stocks**. |
 | **Identity Signature** | A learned embedding per stock (one-hot → 1280-d) added to the patch tokens. Gives **asset-specific context**, so the Generalizer does not overfit to one stock's noise. |
 
-```
-64-day prices ─► input residual block ─► (+ Identity Signature) ─► Generalizer Adapter ─► 20 × transformer (frozen) ─► horizon block ─► next-day price
-                       (frozen)              (trainable)              (trainable)
-```
+<p align="center"><img src="assets/architecture.png" width="620" alt="Dual Adaptation architecture"></p>
+
+*Stock inputs are enriched with an Identity Signature and processed through a Generalizer Adapter, while the TimesFM backbone stays frozen.*
 
 ## Results
 
@@ -39,8 +39,12 @@ One-step-ahead forecast of the daily close price; MSE in price space averaged ov
 | PFNet | 203M | 38.80 | 24.35 |
 | Zero-shot TimesFM | 0 | 39.76 | 24.12 |
 
+<p align="center"><img src="assets/results.png" width="820" alt="ID and OOD results"></p>
+
 The Identity Signature also makes the Generalizer **more stable** across seeds (cosine similarity of the
 learned weights 0.91 → 0.97) and **more transferable** across stock sets (0.88 → 0.90).
+
+<p align="center"><img src="assets/stability.png" width="520" alt="Stability and transferability"></p>
 
 ## Released weights (🤗 Hugging Face)
 
@@ -48,6 +52,7 @@ learned weights 0.91 → 0.97) and **more transferable** across stock sets (0.88
 |---|---|---:|---:|---:|
 | `dual_adaptation/` | Dual Adaptation (Generalizer Adapter + Identity Signature), checkpoint with the lowest validation MSE | 56.20 | 32.16 | 20.59 |
 | `lora/` | LoRA (rank 8) baseline, checkpoint with the lowest validation MSE | 56.09 | 31.67 | 20.88 |
+| `full_finetuning/` | Full fine-tuning baseline (all 203M parameters), checkpoint with the lowest validation MSE | 55.15 | 33.30 | 21.15 |
 
 The checkpoints are PAX (`paxml`) train states of the full model, saved by `dual_adaptation.training.fit`.
 
